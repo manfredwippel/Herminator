@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buchstaben-Zauber</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔤 Buchstaben-Zauber</h1>
+  <div id="stars" title="Deine Sterne">⭐ 0</div>
+</header>
+
+<main>
+  <section>
+    <h2>1. Wähle Buchstaben</h2>
+    <div id="letters"></div>
+    <div class="row">
+      <button id="clear" class="small">Alles löschen</button>
+      <button id="preset" class="small">Beispiel: M A E S I</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Tippe auf ein Wort</h2>
+    <div id="words"><p class="hint">Wähle zuerst Buchstaben aus!</p></div>
+  </section>
+</main>
+
+<div id="dialog" class="overlay hidden">
+  <div class="card">
+    <button id="close" class="x" aria-label="Schließen">✖</button>
+    <div id="bigword"></div>
+    <div class="row">
+      <button id="listen">🔊 Anhören</button>
+      <button id="mic">🎤 Ich lese</button>
+    </div>
+    <p id="status"></p>
+    <button id="ok" class="ok">✅ Richtig gelesen!</button>
+    <p class="hint">Ein Erwachsener bestätigt, wenn das Wort richtig vorgelesen wurde.</p>
+  </div>
+</div>
+
+<div id="reward" class="overlay hidden">
+  <div class="card">
+    <div id="rewardimg"></div>
+    <h2 id="rewardtext"></h2>
+    <button id="next" class="ok">Weiter ➜</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
