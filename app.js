@@ -62,11 +62,16 @@ function refreshFantasyWords() {
   const syllables = consonants.flatMap(c => vowels.map(v => c + v));
   const words = new Set();
   if (syllables.length) {
-    for (const length of [2, 3]) {
-      for (let i = 0; i < 48 && words.size < (length - 1) * 8; i++) {
+    const length = Number($("word-length").value);
+    for (const wordLength of length ? [length] : [4, 6]) {
+      const startSize = words.size;
+      for (let i = 0; i < 48 && words.size - startSize < 8; i++) {
         let word = "";
-        for (let j = 0; j < length; j++) {
+        while (word.length + 2 <= wordLength) {
           word += syllables[Math.floor(Math.random() * syllables.length)];
+        }
+        if (word.length < wordLength) {
+          word += consonants[Math.floor(Math.random() * consonants.length)];
         }
         words.add(word);
       }
@@ -87,14 +92,16 @@ function generate() {
   // Doppel-Silben (MAMA, SISI), wenn es passt
   cons.forEach(c => vowels.forEach(v => out.add(c + v + c + v)));
   fantasyWords.forEach(w => out.add(w));
-  return [...out].sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const length = Number($("word-length").value);
+  return [...out].filter(w => !length || w.length === length)
+    .sort((a, b) => a.length - b.length || a.localeCompare(b));
 }
 
 function renderWords() {
   const box = $("words"); box.innerHTML = "";
   if (selected.size < 2) { box.innerHTML = '<p class="hint">Wähle zuerst Buchstaben aus (mindestens einen Vokal und einen Konsonanten)!</p>'; return; }
   const words = generate();
-  if (!words.length) { box.innerHTML = '<p class="hint">Mit diesen Buchstaben geht noch nichts. Wähle einen Vokal (rot) und einen Konsonanten dazu!</p>'; return; }
+  if (!words.length) { box.innerHTML = '<p class="hint">Keine passenden Wörter gefunden. Wähle einen Vokal (rot) und einen Konsonanten oder eine andere Wortlänge!</p>'; return; }
   words.forEach(w => {
     const b = document.createElement("button");
     b.className = "word" + (done.has(w) ? " done" : "");
@@ -115,6 +122,7 @@ function speak(text) {
 function openWord(w) {
   current = w;
   $("bigword").textContent = w;
+  $("bigword").style.setProperty("--word-length", w.length);
   $("status").textContent = "";
   $("dialog").classList.remove("hidden");
 }
@@ -175,5 +183,6 @@ $("next").onclick = () => $("reward").classList.add("hidden");
 $("clear").onclick = () => setLetters([]);
 $("preset").onclick = () => setLetters(["M","A","E","S","I"]);
 $("refresh").onclick = () => { refreshFantasyWords(); renderWords(); };
+$("word-length").onchange = () => { refreshFantasyWords(); renderWords(); };
 
 buildLetters(); updateStars();

@@ -1,6 +1,6 @@
 # Herminator
 
-Leseübung für die Volksschule: Buchstaben wählen → Silben, Wörter und Fantasiewörter werden erzeugt → vorlesen → bestätigen → lustiges Belohnungsbild. Mit „Neue Fantasiewörter“ gibt es andere Silbenkombinationen.
+Leseübung für die Volksschule: Buchstaben wählen → Silben, Wörter und Fantasiewörter werden erzeugt → vorlesen → bestätigen → lustiges Belohnungsbild. Die Wortlänge lässt sich auf 2 bis 9 Buchstaben einstellen. Mit „Neue Fantasiewörter“ gibt es andere Silbenkombinationen.
 
 Die Übung benötigt keinen eigenen Server: Einfach `index.html` im Browser öffnen.
 

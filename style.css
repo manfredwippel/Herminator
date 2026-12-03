@@ -21,6 +21,8 @@ button { font-family: inherit; cursor: pointer; }
 .row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
 #letters + .row { justify-content: flex-start; }
 .small { padding: 6px 12px; border-radius: 10px; border: 2px solid #888; background: #fff; font-size: 1rem; }
+.word-options { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.word-options select { font-family: inherit; }
 #words { display: flex; flex-wrap: wrap; gap: 10px; }
 .word {
   font-size: 2rem; padding: 8px 20px; border-radius: 16px; border: 3px solid #3aa86b;
@@ -33,7 +35,7 @@ button { font-family: inherit; cursor: pointer; }
 .hidden { display: none; }
 .card { position: relative; background: #fff; border-radius: 28px; padding: 28px 36px; text-align: center; max-width: 92vw; min-width: min(420px, 92vw); }
 .x { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 1.4rem; }
-#bigword { font-size: clamp(3rem, 14vw, 7rem); font-weight: bold; letter-spacing: .08em; color: #4a7bd0; }
+#bigword { font-size: min(7rem, calc((100vw - 120px) / var(--word-length, 2) * 1.25)); font-weight: bold; letter-spacing: .08em; color: #4a7bd0; overflow-wrap: anywhere; }
 .card .row button { font-size: 1.4rem; padding: 10px 20px; border-radius: 14px; border: 3px solid #4a7bd0; background: #eef4ff; }
 #mic.rec { background: #ffd6d6; border-color: #e0555a; animation: pulse 1s infinite; }
 .ok { margin-top: 12px; font-size: 1.5rem; padding: 12px 24px; border-radius: 16px; border: 0; background: #3aa86b; color: #fff; }
