@@ -24,20 +24,20 @@
 
   <section>
     <h2>2. Tippe auf ein Wort</h2>
-    <div class="word-options">
-      <label for="word-length">Wortlänge:</label>
-      <select id="word-length" class="small">
-        <option value="">Alle Längen</option>
-        <option value="2">2 Buchstaben</option>
-        <option value="3">3 Buchstaben</option>
-        <option value="4">4 Buchstaben</option>
-        <option value="5">5 Buchstaben</option>
-        <option value="6">6 Buchstaben</option>
-        <option value="7">7 Buchstaben</option>
-        <option value="8">8 Buchstaben</option>
-        <option value="9">9 Buchstaben</option>
-      </select>
-    </div>
+    <fieldset id="word-length" class="word-length">
+      <legend>Wortlänge (Buchstaben):</legend>
+      <div class="word-options">
+        <label><input type="radio" name="word-length" value="" checked><span>Alle</span></label>
+        <label><input type="radio" name="word-length" value="2"><span>2</span></label>
+        <label><input type="radio" name="word-length" value="3"><span>3</span></label>
+        <label><input type="radio" name="word-length" value="4"><span>4</span></label>
+        <label><input type="radio" name="word-length" value="5"><span>5</span></label>
+        <label><input type="radio" name="word-length" value="6"><span>6</span></label>
+        <label><input type="radio" name="word-length" value="7"><span>7</span></label>
+        <label><input type="radio" name="word-length" value="8"><span>8</span></label>
+        <label><input type="radio" name="word-length" value="9"><span>9</span></label>
+      </div>
+    </fieldset>
     <p class="hint">Auch lustige Fantasiewörter sind dabei!</p>
     <button id="refresh" class="small">Neue Fantasiewörter 🎲</button>
     <div id="words"><p class="hint">Wähle zuerst Buchstaben aus!</p></div>

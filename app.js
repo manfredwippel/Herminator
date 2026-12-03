@@ -33,6 +33,7 @@ let current = null;
 let fantasyWords = [];
 
 function updateStars() { $("stars").textContent = "⭐ " + stars; }
+function wordLength() { return Number(document.querySelector('input[name="word-length"]:checked').value); }
 
 function buildLetters() {
   ALPHABET.forEach(l => {
@@ -62,7 +63,7 @@ function refreshFantasyWords() {
   const syllables = consonants.flatMap(c => vowels.map(v => c + v));
   const words = new Set();
   if (syllables.length) {
-    const length = Number($("word-length").value);
+    const length = wordLength();
     for (const wordLength of length ? [length] : [4, 6]) {
       const startSize = words.size;
       for (let i = 0; i < 48 && words.size - startSize < 8; i++) {
@@ -92,7 +93,7 @@ function generate() {
   // Doppel-Silben (MAMA, SISI), wenn es passt
   cons.forEach(c => vowels.forEach(v => out.add(c + v + c + v)));
   fantasyWords.forEach(w => out.add(w));
-  const length = Number($("word-length").value);
+  const length = wordLength();
   return [...out].filter(w => !length || w.length === length)
     .sort((a, b) => a.length - b.length || a.localeCompare(b));
 }
