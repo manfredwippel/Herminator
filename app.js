@@ -30,6 +30,7 @@ const selected = new Set();
 const done = new Set(JSON.parse(localStorage.getItem("done") || "[]"));
 let stars = Number(localStorage.getItem("stars") || 0);
 let current = null;
+let fantasyWords = [];
 
 function updateStars() { $("stars").textContent = "⭐ " + stars; }
 
@@ -41,6 +42,7 @@ function buildLetters() {
     b.onclick = () => {
       selected.has(l) ? selected.delete(l) : selected.add(l);
       b.classList.toggle("on");
+      refreshFantasyWords();
       renderWords();
     };
     $("letters").appendChild(b);
@@ -50,7 +52,27 @@ function buildLetters() {
 function setLetters(list) {
   selected.clear(); list.forEach(l => selected.add(l));
   document.querySelectorAll(".letter").forEach(b => b.classList.toggle("on", selected.has(b.textContent)));
+  refreshFantasyWords();
   renderWords();
+}
+
+function refreshFantasyWords() {
+  const vowels = [...selected].filter(l => VOWELS.has(l));
+  const consonants = [...selected].filter(l => !VOWELS.has(l));
+  const syllables = consonants.flatMap(c => vowels.map(v => c + v));
+  const words = new Set();
+  if (syllables.length) {
+    for (const length of [2, 3]) {
+      for (let i = 0; i < 48 && words.size < (length - 1) * 8; i++) {
+        let word = "";
+        for (let j = 0; j < length; j++) {
+          word += syllables[Math.floor(Math.random() * syllables.length)];
+        }
+        words.add(word);
+      }
+    }
+  }
+  fantasyWords = [...words];
 }
 
 function generate() {
@@ -64,6 +86,7 @@ function generate() {
   WORDS.forEach(w => { if ([...w].every(ch => selected.has(ch))) out.add(w); });
   // Doppel-Silben (MAMA, SISI), wenn es passt
   cons.forEach(c => vowels.forEach(v => out.add(c + v + c + v)));
+  fantasyWords.forEach(w => out.add(w));
   return [...out].sort((a, b) => a.length - b.length || a.localeCompare(b));
 }
 
@@ -151,5 +174,6 @@ $("close").onclick = closeWord;
 $("next").onclick = () => $("reward").classList.add("hidden");
 $("clear").onclick = () => setLetters([]);
 $("preset").onclick = () => setLetters(["M","A","E","S","I"]);
+$("refresh").onclick = () => { refreshFantasyWords(); renderWords(); };
 
 buildLetters(); updateStars();
